@@ -1,0 +1,43 @@
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition-spring),
+    border-color var(--transition),
+    box-shadow var(--transition);
+  will-change: transform;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-card),
+    transparent 65%
+  );
+  transition: opacity 0.28s var(--ease-out-expo);
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card {
+    will-change: auto;
+  }
+  .spotlight-card::before {
+    display: none;
+  }
+}

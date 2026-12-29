@@ -1,0 +1,46 @@
+.section-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 10px;
+  vertical-align: middle;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.section-title:hover .section-anchor-btn,
+.section-title:focus-within .section-anchor-btn,
+.section-anchor-btn:focus-visible,
+.section-anchor-btn.copied {
+  opacity: 1;
+}
+
+.section-anchor-btn:hover {
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border-color: var(--glass-border-hover);
+}
+
+.section-anchor-btn.copied {
+  color: var(--green);
+  background: var(--green-subtle);
+  border-color: var(--green-border);
+}
+
+@media (hover: none) {
+  .section-anchor-btn {
+    opacity: 0.6;
+  }
+}

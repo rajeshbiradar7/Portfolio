@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Rajesh Kumar
+N:Kumar;Rajesh;;;
+ORG:C.TECH SERVICES
+TITLE:Software Developer / Tester
+TEL;TYPE=CELL:+917892891012
+EMAIL;TYPE=INTERNET:rajeshbiradar8@gmail.com
+URL:https://rajeshkumarportfolio.vercel.app/
+ADR;TYPE=HOME:;;Vijayapura;Karnataka;;India
+NOTE:Software Developer / Tester (MCA 9.2 CGPA) - React, TypeScript, Node.js, FastAPI, MSSQL, QA/UAT. LinkedIn: https://linkedin.com/in/rajeshbiradar | GitHub: https://github.com/rajeshbiradar7
+END:VCARD

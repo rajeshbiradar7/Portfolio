@@ -1,0 +1,145 @@
+.rb-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 25%;
+  isolation: isolate;
+  transition: transform var(--transition-spring);
+}
+
+.rb-logo-sm {
+  width: 36px;
+  height: 36px;
+}
+
+.rb-logo-lg {
+  width: 108px;
+  height: 108px;
+}
+
+.rb-logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8px 22px -8px rgba(37, 99, 235, 0.5);
+  transition: box-shadow 0.32s var(--ease-out-expo);
+}
+
+.rb-logo-lg .rb-logo-svg {
+  box-shadow: 0 18px 42px -12px rgba(37, 99, 235, 0.5);
+}
+
+.rb-logo-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 28%;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.42), rgba(129, 140, 248, 0.25), rgba(34, 211, 238, 0.4));
+  filter: blur(8px);
+  opacity: 0.32;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease-out-expo), transform 0.36s var(--ease-out-expo);
+}
+
+.rb-logo-lg .rb-logo-glow {
+  inset: -5px;
+  filter: blur(16px);
+  opacity: 0.42;
+}
+
+.rb-logo-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rb-logo-sheen::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.32) 49%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.62s var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rb-logo-svg {
+    animation: rb-emblem-in 0.55s var(--ease-out-expo) both;
+  }
+  .rb-glyph-r {
+    transform-origin: 22px 32px;
+    animation: rb-glyph-in 0.48s var(--ease-out-expo) 0.1s both;
+  }
+  .rb-glyph-b {
+    transform-origin: 42px 32px;
+    animation: rb-glyph-in 0.48s var(--ease-out-expo) 0.17s both;
+  }
+  .rb-logo-sheen::before {
+    animation: rb-sheen-once 1.1s var(--ease-out-expo) 0.45s both;
+  }
+}
+
+@keyframes rb-emblem-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rb-glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rb-sheen-once {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.rb-logo:hover,
+a:hover .rb-logo,
+.visual-card:hover .rb-logo {
+  transform: translateY(-1px) scale(1.05);
+}
+
+.rb-logo:hover .rb-logo-glow,
+a:hover .rb-logo .rb-logo-glow,
+.visual-card:hover .rb-logo .rb-logo-glow {
+  opacity: 0.72;
+  transform: scale(1.06);
+}
+
+.rb-logo:hover .rb-logo-sheen::before,
+a:hover .rb-logo .rb-logo-sheen::before,
+.visual-card:hover .rb-logo .rb-logo-sheen::before {
+  animation: none;
+  transform: translateX(120%);
+}

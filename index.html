@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var storedScheme = localStorage.getItem('color-scheme');
+      if (storedScheme === 'light' || storedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = storedScheme;
+        document.documentElement.setAttribute('data-theme', storedScheme);
+      } else {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    } catch (e) {}
+  </script>
+  <title>Rajesh Kumar — Software Developer &amp; Tester | Full-Stack &amp; MSSQL</title>
+  <meta name="description" content="Software Developer / Tester at C.TECH SERVICES (MCA 9.2 CGPA) building enterprise banking platforms (WebATBank & MIS), full-stack ERPs, and high-speed MSSQL systems. React, TypeScript, Node.js, FastAPI, MSSQL." />
+  <meta name="keywords" content="Rajesh Kumar, Software Developer, QA Engineer, Full-Stack Developer, MSSQL, SQL Server, React, TypeScript, Node.js, FastAPI, WebATBank, Core Banking, Portfolio, Karnataka" />
+  <meta name="author" content="Rajesh Kumar" />
+  <link rel="canonical" href="https://rajeshkumarportfolio.vercel.app/" />
+  <meta property="og:title" content="Rajesh Kumar — Software Developer &amp; Tester" />
+  <meta property="og:description" content="Building enterprise banking platforms, full-stack ERPs, and high-speed MSSQL architectures. 400+ queries tuned from minutes to milliseconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rajeshkumarportfolio.vercel.app/" />
+  <meta property="og:image" content="https://rajeshkumarportfolio.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rajesh Kumar — Software Developer and Tester Portfolio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rajesh Kumar — Software Developer &amp; Tester" />
+  <meta name="twitter:description" content="Full-Stack Software Developer · Banking Systems &amp; MSSQL Performance · MCA 9.2" />
+  <meta name="twitter:image" content="https://rajeshkumarportfolio.vercel.app/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rajesh Kumar",
+      "jobTitle": "Software Developer / Tester",
+      "email": "mailto:rajeshbiradar8@gmail.com",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "C.TECH SERVICES"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vijayapura",
+        "addressRegion": "Karnataka",
+        "addressCountry": "IN"
+      },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "BLDEA Engineering College" },
+        { "@type": "CollegeOrUniversity", "name": "Chetana B.B.A and B.C.A College" }
+      ],
+      "sameAs": [
+        "https://github.com/rajeshbiradar7",
+        "https://linkedin.com/in/rajeshbiradar"
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
